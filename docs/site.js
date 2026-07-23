@@ -2,8 +2,9 @@ const repo = "Shadow2442/codex-push-to-talk-streamdeck";
 const repoApi = `https://api.github.com/repos/${repo}`;
 
 function setCounter(name, value) {
-  const el = document.querySelector(`[data-counter="${name}"]`);
-  if (el) el.textContent = value;
+  document.querySelectorAll(`[data-counter="${name}"]`).forEach((el) => {
+    el.textContent = value;
+  });
 }
 
 function formatNumber(value) {
@@ -32,9 +33,20 @@ async function loadCounters() {
       setCounter("downloads", formatNumber(downloads));
       if (latest && latest.tag_name) setCounter("release", latest.tag_name);
     }
+
+    const feedbackResponse = await fetch(
+      `https://api.github.com/search/issues?q=${encodeURIComponent(`repo:${repo} is:issue is:open`)}`,
+      { headers: { Accept: "application/vnd.github+json" } },
+    );
+
+    if (feedbackResponse.ok) {
+      const feedbackData = await feedbackResponse.json();
+      setCounter("feedback", formatNumber(feedbackData.total_count || 0));
+    }
   } catch {
     setCounter("stars", "n/a");
     setCounter("downloads", "n/a");
+    setCounter("feedback", "n/a");
   }
 }
 

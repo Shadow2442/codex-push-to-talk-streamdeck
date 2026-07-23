@@ -239,6 +239,23 @@ h1 {
   font-weight: 800;
 }
 
+.mini-counter strong {
+  color: white;
+}
+
+.side-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.side-actions .button {
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: .9rem;
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -273,10 +290,16 @@ h1 {
   color: white;
 }
 
+.button--secondary {
+  border-color: #bfd6d0;
+  background: white;
+  color: var(--ink);
+}
+
 .status-strip {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   max-width: none;
   margin-top: 0;
@@ -438,6 +461,12 @@ pre {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: white;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .feedback-form label {

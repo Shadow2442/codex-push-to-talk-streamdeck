@@ -46,14 +46,22 @@
             <h2>Practical notice</h2>
             <p>This is a small Windows automation script. Test it with harmless prompts first, reload AutoHotkey after edits, and adjust the transcription buffer if long voice notes send too early.</p>
           </div>
+          <div class="side-box">
+            <h2>Questions or feedback?</h2>
+            <p>Found a Stream Deck quirk, AutoHotkey issue, or better timing setup? Send it through GitHub so the fix stays visible for everyone.</p>
+            <div class="side-actions">
+              <a class="button button--primary" href="#feedback">Send feedback</a>
+              <a class="button" href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck/issues">View open feedback</a>
+            </div>
+          </div>
           <div class="pill-row" aria-label="Project tags">
             <span>Windows</span>
             <span>Stream Deck</span>
             <span>AutoHotkey</span>
           </div>
           <div class="mini-counter">
-            <span>Guide traffic:</span>
-            <img src="https://hits.sh/Shadow2442/codex-push-to-talk-streamdeck.svg?label=visitors&color=37d6e8&labelColor=10211f" alt="Visitor counter">
+            <span>Open feedback:</span>
+            <strong data-counter="feedback">--</strong>
           </div>
         </aside>
 
@@ -73,6 +81,10 @@
           <div class="status-card">
             <span class="status-card__label">Main Trigger</span>
             <strong>F13</strong>
+          </div>
+          <div class="status-card">
+            <span class="status-card__label">Open Feedback</span>
+            <strong data-counter="feedback">--</strong>
           </div>
         </div>
       </div>
@@ -204,7 +216,10 @@ return</code></pre>
               <span>Details</span>
               <textarea id="feedback-details" name="details" rows="6" placeholder="What happened, what you expected, and what Stream Deck / AutoHotkey version you use." required></textarea>
             </label>
-            <button class="button button--form" type="submit">Open GitHub Issue</button>
+            <div class="form-actions">
+              <button class="button button--form" type="submit">Send feedback on GitHub</button>
+              <a class="button button--secondary" href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck/issues">View open feedback on GitHub</a>
+            </div>
           </form>
         </div>
       </section>
