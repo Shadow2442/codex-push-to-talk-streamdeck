@@ -25,20 +25,24 @@ body {
 
 .hero {
   position: relative;
-  min-height: 88vh;
-  display: flex;
-  align-items: end;
+  min-height: 0;
+  padding: 30px 0 0;
   color: white;
-  background:
-    linear-gradient(90deg, rgba(5, 12, 12, .92), rgba(5, 12, 12, .5) 54%, rgba(5, 12, 12, .1)),
-    url("banner.svg") center / cover no-repeat;
+  background: #050914;
+}
+
+.guide-banner {
+  width: min(1243px, calc(100% - 40px));
+  aspect-ratio: 1243 / 227;
+  margin: 0 auto 14px;
+  border: 1px solid rgba(55, 214, 232, .22);
+  border-radius: 0 0 20px 20px;
+  background: url("my-guides-banner.png") center / cover no-repeat;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .38);
 }
 
 .topbar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -46,7 +50,7 @@ body {
   gap: 20px;
   width: min(1120px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 22px 0;
+  padding: 0 0 14px;
 }
 
 .brand,
@@ -101,7 +105,7 @@ body {
 }
 
 .hero__inner {
-  padding: 132px 0 72px;
+  padding: 0 0 28px;
 }
 
 .eyebrow,
@@ -122,17 +126,16 @@ p {
 }
 
 h1 {
-  max-width: 860px;
-  margin-bottom: 20px;
-  font-size: clamp(3.4rem, 9vw, 7.8rem);
-  line-height: .88;
+  margin-bottom: 0;
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  line-height: 1;
 }
 
 .lede {
-  max-width: 680px;
-  margin-bottom: 30px;
+  max-width: none;
+  margin-bottom: 18px;
   color: #dffbf5;
-  font-size: clamp(1.08rem, 2vw, 1.38rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.28rem);
 }
 
 .origin-note {
@@ -143,6 +146,97 @@ h1 {
   color: #b8d7cf;
   font-size: 1.02rem;
   font-weight: 650;
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, .9fr);
+  gap: 20px;
+}
+
+.guide-card {
+  border: 1px solid rgba(55, 214, 232, .14);
+  border-radius: 24px;
+  background: rgba(8, 18, 35, .9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+.guide-card--main {
+  padding: 30px 28px;
+}
+
+.guide-card--main > p:not(.eyebrow):not(.lede) {
+  color: #dffbf5;
+  font-size: 1.06rem;
+}
+
+.guide-card--main strong {
+  color: white;
+}
+
+.guide-card--side {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.title-bar {
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  border: 1px solid rgba(55, 214, 232, .12);
+  border-left: 5px solid var(--mint);
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(14, 44, 68, .92), rgba(28, 25, 75, .62));
+}
+
+.side-box {
+  padding: 20px;
+  border: 1px solid rgba(55, 214, 232, .1);
+  border-radius: 18px;
+  background: rgba(5, 12, 24, .62);
+}
+
+.side-box h2 {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.side-box p {
+  margin-bottom: 0;
+  color: #dffbf5;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill-row span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(55, 214, 232, .16);
+  border-radius: 999px;
+  background: rgba(20, 47, 88, .58);
+  color: #b9e8ff;
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.mini-counter {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(55, 214, 232, .12);
+  border-radius: 999px;
+  background: rgba(5, 12, 24, .62);
+  color: #b9e8ff;
+  font-weight: 800;
 }
 
 .hero__actions {
@@ -180,15 +274,16 @@ h1 {
 }
 
 .status-strip {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  max-width: 860px;
-  margin-top: 34px;
+  max-width: none;
+  margin-top: 0;
 }
 
 .status-card {
-  min-height: 82px;
+  min-height: 74px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -196,7 +291,7 @@ h1 {
   padding: 16px;
   border: 1px solid rgba(255, 255, 255, .18);
   border-radius: 8px;
-  background: rgba(8, 16, 15, .72);
+  background: rgba(8, 18, 35, .86);
   box-shadow: 0 18px 60px rgba(0, 0, 0, .18);
 }
 
@@ -389,7 +484,7 @@ pre {
 
 @media (max-width: 860px) {
   .hero {
-    min-height: 86vh;
+    min-height: 0;
   }
 
   .topbar {
@@ -402,6 +497,7 @@ pre {
   }
 
   .split,
+  .guide-layout,
   .steps,
   .signal,
   .status-strip {

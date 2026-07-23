@@ -10,6 +10,7 @@
   </head>
   <body>
     <header class="hero">
+      <div class="guide-banner" role="img" aria-label="My Guides banner with media, automation, and game icons"></div>
       <nav class="topbar" aria-label="Project navigation">
         <a class="brand" href="#top" aria-label="Codex Push-to-Talk home">
           <span class="brand__mark">F13</span>
@@ -21,15 +22,41 @@
           <a href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck">GitHub</a>
         </div>
       </nav>
-      <div class="hero__inner">
-        <p class="eyebrow">Stream Deck + AutoHotkey + ChatGPT Desktop</p>
-        <h1>Codex Push-to-Talk</h1>
-        <p class="lede">Hold a Stream Deck button, talk to Codex, release to send. Background audio mutes while you speak and comes back when the message is sent.</p>
-        <p class="origin-note">Built after a heavy Codex user got tired of typing, wired a Stream Deck into the workflow, and turned one button into a proper push-to-talk cockpit control.</p>
-        <div class="hero__actions">
-          <a class="button button--primary" href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck">View on GitHub</a>
-          <a class="button" href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck/raw/main/codex-push-to-talk.ahk">Download Script</a>
-        </div>
+      <div class="hero__inner guide-layout">
+        <section class="guide-card guide-card--main">
+          <p class="eyebrow">Stream Deck + AutoHotkey + ChatGPT Desktop</p>
+          <div class="title-bar">
+            <h1>Codex Push-to-Talk</h1>
+          </div>
+          <p class="lede">Hold a Stream Deck button, talk to Codex, release to send. Background audio mutes while you speak and comes back when the message is sent.</p>
+          <p>Built from a real Windows desktop workflow: a heavy Codex user got tired of typing, wired a Stream Deck into the loop, and turned one button into a push-to-talk cockpit control for faster AI work.</p>
+          <p><strong>Why it exists:</strong> desktop dictation is useful, but the default flow still asks you to focus the app, hold a shortcut, wait for transcription, press Enter, and keep background audio quiet. This script turns that whole ritual into one button.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck">View on GitHub</a>
+            <a class="button" href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck/raw/main/codex-push-to-talk.ahk">Download Script</a>
+          </div>
+        </section>
+
+        <aside class="guide-card guide-card--side">
+          <div class="side-box">
+            <h2>Core promise</h2>
+            <p>One tactile button for talking to Codex: press to foreground ChatGPT/Codex, mute speaker output, start dictation, release to stop, wait for transcription, send, and restore audio.</p>
+          </div>
+          <div class="side-box">
+            <h2>Practical notice</h2>
+            <p>This is a small Windows automation script. Test it with harmless prompts first, reload AutoHotkey after edits, and adjust the transcription buffer if long voice notes send too early.</p>
+          </div>
+          <div class="pill-row" aria-label="Project tags">
+            <span>Windows</span>
+            <span>Stream Deck</span>
+            <span>AutoHotkey</span>
+          </div>
+          <div class="mini-counter">
+            <span>Guide traffic:</span>
+            <img src="https://hits.sh/Shadow2442/codex-push-to-talk-streamdeck.svg?label=visitors&color=37d6e8&labelColor=10211f" alt="Visitor counter">
+          </div>
+        </aside>
+
         <div class="status-strip" aria-label="Project counters">
           <div class="status-card">
             <span class="status-card__label">Stars</span>
@@ -43,9 +70,9 @@
             <span class="status-card__label">Latest Release</span>
             <strong data-counter="release">v0.1.0</strong>
           </div>
-          <div class="status-card status-card--badge">
-            <span class="status-card__label">Visitors</span>
-            <img src="https://hits.sh/Shadow2442/codex-push-to-talk-streamdeck.svg?label=views&color=5df0ae&labelColor=10211f" alt="Visitor counter">
+          <div class="status-card">
+            <span class="status-card__label">Main Trigger</span>
+            <strong>F13</strong>
           </div>
         </div>
       </div>
