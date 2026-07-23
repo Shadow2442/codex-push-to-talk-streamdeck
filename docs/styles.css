@@ -24,6 +24,7 @@ body {
 }
 
 .hero {
+  position: relative;
   min-height: 88vh;
   display: flex;
   align-items: end;
@@ -33,6 +34,66 @@ body {
     url("banner.svg") center / cover no-repeat;
 }
 
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 22px 0;
+}
+
+.brand,
+.topbar__links {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: 900;
+}
+
+.brand__mark {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .36);
+  border-radius: 8px;
+  background: rgba(8, 16, 15, .72);
+  color: var(--mint);
+  font-size: .8rem;
+}
+
+.topbar__links {
+  gap: 8px;
+}
+
+.topbar__links a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: #dffbf5;
+  text-decoration: none;
+  font-size: .92rem;
+  font-weight: 800;
+}
+
+.topbar__links a:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
 .hero__inner,
 .wrap {
   width: min(1120px, calc(100% - 40px));
@@ -40,7 +101,7 @@ body {
 }
 
 .hero__inner {
-  padding: 80px 0 72px;
+  padding: 132px 0 72px;
 }
 
 .eyebrow,
@@ -81,8 +142,10 @@ h1 {
 }
 
 .button {
+  border: 0;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 18px;
   border: 1px solid rgba(255, 255, 255, .32);
@@ -90,12 +153,61 @@ h1 {
   color: white;
   text-decoration: none;
   font-weight: 800;
+  cursor: pointer;
 }
 
 .button--primary {
   border-color: transparent;
   background: var(--mint);
   color: #06201a;
+}
+
+.button--form {
+  width: fit-content;
+  border-color: transparent;
+  background: #10211f;
+  color: white;
+}
+
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 860px;
+  margin-top: 34px;
+}
+
+.status-card {
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 8px;
+  background: rgba(8, 16, 15, .72);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .18);
+}
+
+.status-card__label {
+  color: #a9c9c1;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.status-card strong {
+  color: white;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.status-card--badge img {
+  width: fit-content;
+  max-width: 100%;
+  height: 20px;
 }
 
 .band {
@@ -148,7 +260,8 @@ h2 {
 }
 
 .split > p,
-.feature-list {
+.feature-list,
+.helper-copy {
   color: var(--muted);
   font-size: 1.12rem;
 }
@@ -213,14 +326,75 @@ pre {
   color: #dffbf5;
 }
 
+.feedback-form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+.feedback-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.feedback-form span {
+  color: #263d38;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea {
+  width: 100%;
+  border: 1px solid #bfd6d0;
+  border-radius: 6px;
+  background: #f8fffc;
+  color: var(--ink);
+  font: inherit;
+}
+
+.feedback-form input,
+.feedback-form select {
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.feedback-form textarea {
+  resize: vertical;
+  padding: 12px;
+}
+
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+  outline: 3px solid rgba(55, 214, 232, .24);
+  border-color: var(--cyan);
+}
+
 @media (max-width: 860px) {
   .hero {
     min-height: 86vh;
   }
 
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .topbar__links {
+    flex-wrap: wrap;
+  }
+
   .split,
   .steps,
-  .signal {
+  .signal,
+  .status-strip {
     grid-template-columns: 1fr;
   }
 

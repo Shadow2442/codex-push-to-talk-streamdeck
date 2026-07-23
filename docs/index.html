@@ -6,9 +6,21 @@
     <title>Codex Push-to-Talk for Stream Deck</title>
     <meta name="description" content="A tiny AutoHotkey helper that turns a Stream Deck button into push-to-talk for ChatGPT/Codex desktop on Windows.">
     <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
   </head>
   <body>
     <header class="hero">
+      <nav class="topbar" aria-label="Project navigation">
+        <a class="brand" href="#top" aria-label="Codex Push-to-Talk home">
+          <span class="brand__mark">F13</span>
+          <span>Codex Push-to-Talk</span>
+        </a>
+        <div class="topbar__links">
+          <a href="#setup">Setup</a>
+          <a href="#feedback">Feedback</a>
+          <a href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck">GitHub</a>
+        </div>
+      </nav>
       <div class="hero__inner">
         <p class="eyebrow">Stream Deck + AutoHotkey + ChatGPT Desktop</p>
         <h1>Codex Push-to-Talk</h1>
@@ -16,6 +28,24 @@
         <div class="hero__actions">
           <a class="button button--primary" href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck">View on GitHub</a>
           <a class="button" href="https://github.com/Shadow2442/codex-push-to-talk-streamdeck/raw/main/codex-push-to-talk.ahk">Download Script</a>
+        </div>
+        <div class="status-strip" aria-label="Project counters">
+          <div class="status-card">
+            <span class="status-card__label">Stars</span>
+            <strong data-counter="stars">--</strong>
+          </div>
+          <div class="status-card">
+            <span class="status-card__label">Release Downloads</span>
+            <strong data-counter="downloads">--</strong>
+          </div>
+          <div class="status-card">
+            <span class="status-card__label">Latest Release</span>
+            <strong data-counter="release">v0.1.0</strong>
+          </div>
+          <div class="status-card status-card--badge">
+            <span class="status-card__label">Visitors</span>
+            <img src="https://hits.sh/Shadow2442/codex-push-to-talk-streamdeck.svg?label=views&color=5df0ae&labelColor=10211f" alt="Visitor counter">
+          </div>
         </div>
       </div>
     </header>
@@ -43,7 +73,7 @@
         </div>
       </section>
 
-      <section class="band band--muted">
+      <section class="band band--muted" id="setup">
         <div class="wrap">
           <p class="section-label">Setup</p>
           <h2>Five steps</h2>
@@ -113,6 +143,36 @@ if (PreviousMasterMute = "Off")
 else if (PreviousMasterMute = "On")
     SoundSet, 1, MASTER, MUTE
 return</code></pre>
+        </div>
+      </section>
+
+      <section class="band band--muted" id="feedback">
+        <div class="wrap split">
+          <div>
+            <p class="section-label">Feedback</p>
+            <h2>Make it better for your setup.</h2>
+            <p class="helper-copy">The form opens a prefilled GitHub issue. No backend, no account details stored here, just a clean handoff to GitHub.</p>
+          </div>
+          <form class="feedback-form" id="feedback-form">
+            <label>
+              <span>Feedback type</span>
+              <select id="feedback-type" name="type">
+                <option value="Bug report">Bug report</option>
+                <option value="Setup help">Setup help</option>
+                <option value="Feature idea">Feature idea</option>
+                <option value="Compatibility note">Compatibility note</option>
+              </select>
+            </label>
+            <label>
+              <span>Title</span>
+              <input id="feedback-title" name="title" type="text" placeholder="Short summary" required>
+            </label>
+            <label>
+              <span>Details</span>
+              <textarea id="feedback-details" name="details" rows="6" placeholder="What happened, what you expected, and what Stream Deck / AutoHotkey version you use." required></textarea>
+            </label>
+            <button class="button button--form" type="submit">Open GitHub Issue</button>
+          </form>
         </div>
       </section>
     </main>
