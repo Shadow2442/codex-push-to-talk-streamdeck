@@ -33,6 +33,12 @@ Hold the button, speak, release, and the script stops dictation, waits for trans
    - Hotkey: `F13`
 6. Hold the Stream Deck button and talk.
 
+If you edit the script manually, or let Codex/another AI assistant change it for you, reload the running AutoHotkey script afterward:
+
+```text
+Right-click the green AutoHotkey tray icon -> Reload Script
+```
+
 ## Stream Deck Setup
 
 Do not put `Hotkey Hold` inside a normal Multi-Action. The action itself must be the button, because the script needs to see `F13 down` when you press and `F13 up` when you release.
@@ -63,6 +69,8 @@ If it feels slow, reduce it to `3000` or `4000`.
 ### Nothing happens
 
 Make sure the AutoHotkey script is running. You should see the green AutoHotkey tray icon.
+
+If you recently edited the script, right-click the green AutoHotkey tray icon and choose `Reload Script`.
 
 ### Dictation flashes and stops immediately
 
