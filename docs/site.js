@@ -1,6 +1,5 @@
 const repo = "Shadow2442/codex-push-to-talk-streamdeck";
 const repoApi = `https://api.github.com/repos/${repo}`;
-const visitorBadgeUrl = "https://visitor-badge.laobi.icu/badge?page_id=Shadow2442.codex-push-to-talk-streamdeck&left_text=views&left_color=10211f&right_color=37d6e8";
 
 function setCounter(name, value) {
   document.querySelectorAll(`[data-counter="${name}"]`).forEach((el) => {
@@ -13,18 +12,21 @@ function formatNumber(value) {
 }
 
 async function loadCounters() {
-  try {
-    const [repoResponse, releasesResponse] = await Promise.all([
-      fetch(repoApi, { headers: { Accept: "application/vnd.github+json" } }),
-      fetch(`${repoApi}/releases`, { headers: { Accept: "application/vnd.github+json" } }),
-    ]);
-
-    if (repoResponse.ok) {
+  const repoResponse = await fetch(repoApi, { headers: { Accept: "application/vnd.github+json" } }).catch(() => null);
+  if (repoResponse?.ok) {
+    try {
       const repoData = await repoResponse.json();
       setCounter("stars", formatNumber(repoData.stargazers_count || 0));
+    } catch {
+      setCounter("stars", "n/a");
     }
+  } else {
+    setCounter("stars", "n/a");
+  }
 
-    if (releasesResponse.ok) {
+  const releasesResponse = await fetch(`${repoApi}/releases`, { headers: { Accept: "application/vnd.github+json" } }).catch(() => null);
+  if (releasesResponse?.ok) {
+    try {
       const releases = await releasesResponse.json();
       const latest = releases[0];
       const downloads = releases.reduce((total, release) => {
@@ -33,30 +35,27 @@ async function loadCounters() {
 
       setCounter("downloads", formatNumber(downloads));
       if (latest && latest.tag_name) setCounter("release", latest.tag_name);
+    } catch {
+      setCounter("downloads", "n/a");
     }
+  } else {
+    setCounter("downloads", "n/a");
+  }
 
-    const feedbackResponse = await fetch(
-      `https://api.github.com/search/issues?q=${encodeURIComponent(`repo:${repo} is:issue is:open`)}`,
-      { headers: { Accept: "application/vnd.github+json" } },
-    );
+  const feedbackResponse = await fetch(
+    `https://api.github.com/search/issues?q=${encodeURIComponent(`repo:${repo} is:issue is:open`)}`,
+    { headers: { Accept: "application/vnd.github+json" } },
+  ).catch(() => null);
 
-    if (feedbackResponse.ok) {
+  if (feedbackResponse?.ok) {
+    try {
       const feedbackData = await feedbackResponse.json();
       setCounter("feedback", formatNumber(feedbackData.total_count || 0));
+    } catch {
+      setCounter("feedback", "n/a");
     }
-
-    const visitorResponse = await fetch(visitorBadgeUrl);
-    if (visitorResponse.ok) {
-      const visitorSvg = await visitorResponse.text();
-      const visitorMatches = [...visitorSvg.matchAll(/>([\d,]+)<\/text>/g)];
-      const latestVisitorMatch = visitorMatches.at(-1);
-      if (latestVisitorMatch) setCounter("visitors", latestVisitorMatch[1]);
-    }
-  } catch {
-    setCounter("stars", "n/a");
-    setCounter("downloads", "n/a");
+  } else {
     setCounter("feedback", "n/a");
-    setCounter("visitors", "--");
   }
 }
 
