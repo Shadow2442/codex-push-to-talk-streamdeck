@@ -1,5 +1,6 @@
 const repo = "Shadow2442/codex-push-to-talk-streamdeck";
 const repoApi = `https://api.github.com/repos/${repo}`;
+const visitorBadgeUrl = "https://visitor-badge.laobi.icu/badge?page_id=Shadow2442.codex-push-to-talk-streamdeck&left_text=views&left_color=10211f&right_color=37d6e8";
 
 function setCounter(name, value) {
   document.querySelectorAll(`[data-counter="${name}"]`).forEach((el) => {
@@ -43,10 +44,19 @@ async function loadCounters() {
       const feedbackData = await feedbackResponse.json();
       setCounter("feedback", formatNumber(feedbackData.total_count || 0));
     }
+
+    const visitorResponse = await fetch(visitorBadgeUrl);
+    if (visitorResponse.ok) {
+      const visitorSvg = await visitorResponse.text();
+      const visitorMatches = [...visitorSvg.matchAll(/>([\d,]+)<\/text>/g)];
+      const latestVisitorMatch = visitorMatches.at(-1);
+      if (latestVisitorMatch) setCounter("visitors", latestVisitorMatch[1]);
+    }
   } catch {
     setCounter("stars", "n/a");
     setCounter("downloads", "n/a");
     setCounter("feedback", "n/a");
+    setCounter("visitors", "--");
   }
 }
 

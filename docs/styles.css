@@ -86,19 +86,36 @@ body {
   min-height: 36px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 10px;
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
   border: 1px solid rgba(55, 214, 232, .16);
   border-radius: 6px;
   background: rgba(8, 18, 35, .72);
-  color: #dffbf5;
   font-size: .84rem;
   font-weight: 900;
 }
 
-.nav-counter img {
-  display: block;
-  height: 20px;
+.nav-counter__label,
+.nav-counter strong {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-counter__label {
+  padding: 0 10px;
+  background: rgba(16, 33, 31, .88);
+  color: #dffbf5;
+}
+
+.nav-counter strong {
+  min-width: 44px;
+  justify-content: center;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--cyan), var(--mint));
+  color: #061513;
+  font-size: .9rem;
 }
 
 .topbar__links a {
