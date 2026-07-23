@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-label="Abstract Stream Deck push-to-talk banner">
+  <rect width="1800" height="1000" fill="#091111"/>
+  <g opacity=".9">
+    <circle cx="1310" cy="340" r="260" fill="#37d6e8"/>
+    <circle cx="1480" cy="530" r="300" fill="#5df0ae"/>
+    <circle cx="1100" cy="670" r="240" fill="#b6f85f"/>
+  </g>
+  <g fill="#0d1817" opacity=".82">
+    <rect x="1000" y="210" width="118" height="118" rx="20"/>
+    <rect x="1142" y="210" width="118" height="118" rx="20"/>
+    <rect x="1284" y="210" width="118" height="118" rx="20"/>
+    <rect x="1426" y="210" width="118" height="118" rx="20"/>
+    <rect x="1000" y="352" width="118" height="118" rx="20"/>
+    <rect x="1142" y="352" width="118" height="118" rx="20"/>
+    <rect x="1284" y="352" width="118" height="118" rx="20"/>
+    <rect x="1426" y="352" width="118" height="118" rx="20"/>
+    <rect x="1000" y="494" width="118" height="118" rx="20"/>
+    <rect x="1142" y="494" width="118" height="118" rx="20"/>
+    <rect x="1284" y="494" width="118" height="118" rx="20"/>
+    <rect x="1426" y="494" width="118" height="118" rx="20"/>
+  </g>
+  <g fill="none" stroke="#dffbf5" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1210 548h36l52-68v186l-52-68h-36z"/>
+    <path d="M1344 515c24 28 24 82 0 110"/>
+    <path d="M1395 480c54 62 54 158 0 220"/>
+  </g>
+  <g fill="none" stroke="#091111" stroke-width="26" stroke-linecap="round">
+    <path d="M1090 272l78 78-78 78"/>
+    <path d="M1168 272l78 78-78 78" opacity=".55"/>
+  </g>
+</svg>
